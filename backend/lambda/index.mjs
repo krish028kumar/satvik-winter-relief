@@ -23,6 +23,8 @@ import { randomBytes } from "node:crypto";
 
 const DONATIONS_TABLE = process.env.DONATIONS_TABLE || "satvik-donations";
 const REQUESTS_TABLE = process.env.REQUESTS_TABLE || "satvik-requests";
+const DYNAMODB_ENDPOINT = (process.env.DYNAMODB_ENDPOINT || "").trim();
+const REGION = process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || "ap-south-1";
 
 const VALID_DONATION_STATUSES = new Set([
   "Available",
@@ -39,7 +41,20 @@ const VALID_REQUEST_STATUSES = new Set([
   "Cancelled",
 ]);
 
-const client = new DynamoDBClient({});
+// Use DynamoDB Local when DYNAMODB_ENDPOINT is explicitly set (e.g. via SAM local env-vars).
+// In AWS deployment, leave DYNAMODB_ENDPOINT empty so the SDK uses normal IAM role credentials.
+const clientConfig = DYNAMODB_ENDPOINT
+  ? {
+      region: REGION,
+      endpoint: DYNAMODB_ENDPOINT,
+      credentials: {
+        accessKeyId: process.env.AWS_ACCESS_KEY_ID || "local",
+        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || "local",
+      },
+    }
+  : {};
+
+const client = new DynamoDBClient(clientConfig);
 const docClient = DynamoDBDocumentClient.from(client, {
   marshallOptions: { removeUndefinedValues: true },
 });
@@ -121,6 +136,10 @@ export const handler = async (event) => {
           error: "donorName, donorCity, itemType, and quantity are required",
         });
       }
+      const quantity = Number(body.quantity);
+      if (!Number.isFinite(quantity) || quantity <= 0) {
+        return respond(400, { error: "quantity must be a positive number" });
+      }
       const status = body.status || "Available";
       if (!VALID_DONATION_STATUSES.has(status)) {
         return respond(400, { error: `Invalid donation status: ${status}` });
@@ -132,7 +151,7 @@ export const handler = async (event) => {
         donorCity: String(body.donorCity).trim(),
         donorContact: String(body.donorContact || "").trim(),
         itemType: String(body.itemType).trim(),
-        quantity: Number(body.quantity),
+        quantity,
         notes: String(body.notes || "").trim(),
         status,
         createdAt: now,
@@ -161,6 +180,10 @@ export const handler = async (event) => {
           error: "shelterName, shelterCity, itemType, and quantity are required",
         });
       }
+      const quantity = Number(body.quantity);
+      if (!Number.isFinite(quantity) || quantity <= 0) {
+        return respond(400, { error: "quantity must be a positive number" });
+      }
       const status = body.status || "Pending";
       if (!VALID_REQUEST_STATUSES.has(status)) {
         return respond(400, { error: `Invalid request status: ${status}` });
@@ -172,7 +195,7 @@ export const handler = async (event) => {
         shelterCity: String(body.shelterCity).trim(),
         shelterContact: String(body.shelterContact || "").trim(),
         itemType: String(body.itemType).trim(),
-        quantity: Number(body.quantity),
+        quantity,
         urgency: body.urgency || "Medium",
         address: String(body.address || "").trim(),
         status,

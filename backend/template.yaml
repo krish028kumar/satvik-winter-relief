@@ -1,0 +1,99 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: SATVIK Winter Relief API
+
+Parameters:
+  DonationsTableName:
+    Type: String
+    Default: satvik-donations
+  RequestsTableName:
+    Type: String
+    Default: satvik-requests
+  DynamoDbEndpoint:
+    Type: String
+    Default: ''
+    Description: Optional DynamoDB Local endpoint (leave empty for AWS deployment)
+
+Resources:
+  SatvikApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+        AllowMethods:
+          - GET
+          - POST
+          - PATCH
+          - OPTIONS
+
+  SatvikFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambda/
+      Handler: index.handler
+      Runtime: nodejs20.x
+      Timeout: 30
+      MemorySize: 256
+      Environment:
+        Variables:
+          DONATIONS_TABLE: !Ref DonationsTableName
+          REQUESTS_TABLE: !Ref RequestsTableName
+          DYNAMODB_ENDPOINT: !Ref DynamoDbEndpoint
+      Events:
+        GetDonations:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SatvikApi
+            Path: /donations
+            Method: GET
+        CreateDonation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SatvikApi
+            Path: /donations
+            Method: POST
+        UpdateDonationStatus:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SatvikApi
+            Path: /donations/{id}/status
+            Method: PATCH
+        GetRequests:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SatvikApi
+            Path: /requests
+            Method: GET
+        CreateRequest:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SatvikApi
+            Path: /requests
+            Method: POST
+        UpdateRequestStatus:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SatvikApi
+            Path: /requests/{id}/status
+            Method: PATCH
+        GetStats:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SatvikApi
+            Path: /stats
+            Method: GET
+        OptionsProxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SatvikApi
+            Path: /{proxy+}
+            Method: OPTIONS
+
+Outputs:
+  ApiUrl:
+    Description: SATVIK API URL
+    Value: !Sub 'https://${SatvikApi}.execute-api.${AWS::Region}.amazonaws.com'
