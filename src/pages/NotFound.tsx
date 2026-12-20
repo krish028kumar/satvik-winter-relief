@@ -1,27 +1,30 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+/**
+ * SATVIK – 404 Not Found
+ */
 
-const NotFound = () => {
-  const location = useLocation();
+import { Link } from "react-router-dom";
+import { Flame, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { GlassCard } from "@/components/GlassCard";
 
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname,
-    );
-  }, [location.pathname]);
-
+export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
-      </div>
+    <div className="min-h-screen bg-[#FFF8F0] flex items-center justify-center px-4">
+      <GlassCard padding="lg" className="w-full max-w-md border-slate-200/50 text-center">
+        <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center mx-auto mb-6">
+          <Flame className="w-6 h-6 text-amber-600" />
+        </div>
+        <h1 className="text-3xl font-bold text-[#0B1B33] mb-2">Page Not Found</h1>
+        <p className="text-slate-600 mb-8">The page you're looking for doesn't exist.</p>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <Button asChild>
+            <Link to="/">Go Home</Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link to="/login">Sign In</Link>
+          </Button>
+        </div>
+      </GlassCard>
     </div>
   );
-};
-
-export default NotFound;
+}
