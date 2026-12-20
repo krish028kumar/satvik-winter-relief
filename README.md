@@ -15,7 +15,7 @@ A technology-driven winter relief coordination platform built for **AWS Winter H
 | Participation | Solo Developer |
 | Event | AWS Winter Hacks 2026 |
 | Project Category | Social Impact / Winter Relief |
-| Development Tools | Dyad, Antigravity, ChatGPT |
+| Development Tools | Dyad, Antigravity, OpenAI (ChatGPT), Anthropic (Claude) |
 
 ## Project Overview
 
@@ -499,13 +499,16 @@ The following checks were performed successfully during development:
 - Improve analytics for donation distribution and shelter requirements.
 - Expand NGO and shelter participation across more Indian cities.
 
+
 ## AI Development Tools Used
 
-- **Dyad** — Initial React, Vite, and Tailwind CSS project scaffolding.
-- **Antigravity** — AI-assisted development, debugging, integration, testing, and documentation.
-- **ChatGPT** — Technical guidance, debugging assistance, architecture discussions, and development support.
+- **Dyad** — Initial React, Vite, and Tailwind CSS project scaffolding and UI development.
+- **Antigravity** — AI-assisted coding, debugging, backend integration, testing, and documentation.
+- **OpenAI (ChatGPT)** — Technical architecture guidance, code analysis, debugging, problem-solving, and development assistance.
+- **Anthropic (Claude)** — Code review assistance, technical reasoning, implementation suggestions, and documentation support.
 
-AI tools were used as development assistants. Project integration, testing, and implementation decisions were reviewed by the developer.
+AI tools were used as development assistants throughout the project. The developer was responsible for reviewing generated suggestions, integrating components, validating functionality, and making final implementation decisions.
+
 
 ## Repository
 
