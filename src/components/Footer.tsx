@@ -14,10 +14,10 @@ const FOOTER_LINKS = [
 ];
 
 const COMPANY_LINKS = [
-  { name: "About Us", path: "/about" },
-  { name: "Contact", path: "/contact" },
-  { name: "Privacy Policy", path: "/privacy" },
-  { name: "Terms of Service", path: "/terms" },
+  { name: "Donor Dashboard", path: "/donor" },
+  { name: "Shelter Requests", path: "/shelter" },
+  { name: "Delivery Tracking", path: "/tracking" },
+  { name: "Get Started", path: "/get-started" },
 ];
 
 export function Footer() {
@@ -40,10 +40,18 @@ export function Footer() {
               powered by volunteers who deliver warmth to those who need it most.
             </p>
             <div className="flex gap-4 mt-6">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors text-slate-300">
+              <Link
+                to="/admin"
+                aria-label="Admin Dashboard"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors text-slate-300"
+              >
                 <Shield className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors text-slate-300">
+              </Link>
+              <a
+                href="mailto:hello@satvik.org"
+                aria-label="Email SATVIK"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors text-slate-300"
+              >
                 <Mail className="w-5 h-5" />
               </a>
             </div>
@@ -109,7 +117,7 @@ export function Footer() {
               Built for AWS Winter Hacks 2026 &bull; SATVIK Winter Relief Initiative
             </p>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-200/90 bg-white/5 border border-amber-400/25 rounded-full px-3 py-1">
-              Powered by AWS: Lambda + API Gateway + DynamoDB (ap-south-1)
+              Built for AWS: Lambda + API Gateway + DynamoDB (ap-south-1)
             </span>
           </div>
           <div className="flex gap-6 text-xs text-slate-500">

@@ -311,13 +311,28 @@ async function apiRequest(path, options = {}) {
   });
   if (!response.ok) {
     const text = await response.text().catch(() => "");
-    throw new Error(`API ${response.status}: ${text || response.statusText}`);
+    let message = text || response.statusText;
+    try {
+      const parsed = JSON.parse(text);
+      if (parsed?.error) message = parsed.error;
+    } catch {
+      // keep raw text
+    }
+    const err = new Error(`API ${response.status}: ${message}`);
+    if (response.status >= 400 && response.status < 500) {
+      // Client errors (400/404/409) should surface to the UI instead of silently falling back
+      err.isClientError = true;
+    }
+    throw err;
   }
   if (response.status === 204) return null;
   return response.json();
 }
 
-function warnFallback(action, err) {
+function handleApiError(action, err) {
+  if (err?.isClientError) {
+    throw err;
+  }
   if (API_BASE) {
     console.warn(`SATVIK API fallback to localStorage (${action}):`, err?.message || err);
   }
@@ -337,7 +352,7 @@ export async function getDonations() {
         return sortByCreatedDesc(data);
       }
     } catch (err) {
-      warnFallback("getDonations", err);
+      handleApiError("getDonations", err);
     }
   }
   return sortByCreatedDesc(readStore(STORAGE_KEYS.donations, SEED_DONATIONS));
@@ -358,7 +373,7 @@ export async function addDonation(donation) {
       writeStore(STORAGE_KEYS.donations, [created, ...current.filter((d) => d.id !== created.id)]);
       return created;
     } catch (err) {
-      warnFallback("addDonation", err);
+      handleApiError("addDonation", err);
     }
   }
 
@@ -388,7 +403,7 @@ export async function getRequests() {
         return sortByCreatedDesc(data);
       }
     } catch (err) {
-      warnFallback("getRequests", err);
+      handleApiError("getRequests", err);
     }
   }
   return sortByCreatedDesc(readStore(STORAGE_KEYS.requests, SEED_REQUESTS));
@@ -409,7 +424,7 @@ export async function addRequest(request) {
       writeStore(STORAGE_KEYS.requests, [created, ...current.filter((r) => r.id !== created.id)]);
       return created;
     } catch (err) {
-      warnFallback("addRequest", err);
+      handleApiError("addRequest", err);
     }
   }
 
@@ -465,7 +480,7 @@ export async function updateStatus(id, status, meta = {}) {
       }
       return updated;
     } catch (err) {
-      warnFallback("updateStatus", err);
+      handleApiError("updateStatus", err);
     }
   }
 
@@ -527,7 +542,7 @@ export async function getStats() {
     try {
       return await apiRequest("/stats");
     } catch (err) {
-      warnFallback("getStats", err);
+      handleApiError("getStats", err);
     }
   }
 

@@ -3,10 +3,9 @@
  * Glassmorphism navbar that blurs and shrinks on scroll.
  */
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, Flame, Shield, User, LogOut } from "lucide-react";
-import { useToast } from "@/components/ui/use-toast";
+import { Menu, Flame, X } from "lucide-react";
 
 const NAV_LINKS = [
   { name: "Home", path: "/" },
@@ -19,9 +18,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const navRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
-  const { toast } = useToast();
 
   const handleScroll = useCallback(() => {
     setScrolled(window.scrollY > 20);
@@ -36,7 +33,6 @@ export function Navbar() {
 
   return (
     <nav
-      ref={navRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? "glass-dark shadow-lg"
@@ -94,7 +90,7 @@ export function Navbar() {
                 className="text-slate-300 hover:text-white"
                 aria-label="Toggle menu"
               >
-                <Menu className="w-6 h-6" />
+                {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             </div>
           </div>

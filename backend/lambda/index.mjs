@@ -230,6 +230,12 @@ export const handler = async (event) => {
         return respond(404, { error: `Donation ${id} not found` });
       }
 
+      if (status === "Requested" && existing.Item.status !== "Available") {
+        return respond(409, {
+          error: `Donation ${id} is already ${existing.Item.status} and cannot be requested again`,
+        });
+      }
+
       const now = new Date().toISOString();
       const names = { "#status": "status" };
       const values = { ":status": status, ":updatedAt": now };

@@ -146,6 +146,28 @@ export default function ShelterDashboard() {
   }
 
   async function handleRequestDonation(donation: Donation) {
+    if (requestingId) return;
+    if (donation.status !== "Available") {
+      toast({
+        title: "Already requested",
+        description: "This donation is no longer available for request.",
+        variant: "destructive",
+      });
+      await loadData();
+      return;
+    }
+    const existingPending = requests.find(
+      (r) => r.donationId === donation.id && r.status === "Pending"
+    );
+    if (existingPending) {
+      toast({
+        title: "Duplicate request prevented",
+        description: "A pending request already exists for this donation.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setRequestingId(donation.id);
     const shelterName = "Asha Shelter";
     try {
@@ -166,10 +188,13 @@ export default function ShelterDashboard() {
         description: `${donation.quantity} ${donation.itemType} marked as Requested and queued for volunteer pickup.`,
       });
       await loadData();
-    } catch {
+    } catch (err) {
       toast({
         title: "Error",
-        description: "Failed to request donation. Please try again.",
+        description:
+          err instanceof Error
+            ? err.message.replace(/^API \d+:\s*/, "")
+            : "Failed to request donation. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -395,7 +420,7 @@ export default function ShelterDashboard() {
               </div>
               <Button
                 onClick={() => handleRequestDonation(donation)}
-                disabled={requestingId === donation.id}
+                disabled={requestingId !== null}
                 className="w-full bg-gradient-to-r from-[#0B1B33] to-[#1F3A5F] text-white text-sm hover:opacity-95"
               >
                 {requestingId === donation.id ? (

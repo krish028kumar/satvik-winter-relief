@@ -96,10 +96,13 @@ export default function DonationDetails() {
         description: `Item marked as ${status}.`,
       });
       await loadData();
-    } catch {
+    } catch (err) {
       toast({
         title: "Error",
-        description: "Failed to update status.",
+        description:
+          err instanceof Error
+            ? err.message.replace(/^API \d+:\s*/, "")
+            : "Failed to update status.",
         variant: "destructive",
       });
     } finally {

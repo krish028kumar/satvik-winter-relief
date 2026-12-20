@@ -43,6 +43,11 @@ Resources:
           DONATIONS_TABLE: !Ref DonationsTableName
           REQUESTS_TABLE: !Ref RequestsTableName
           DYNAMODB_ENDPOINT: !Ref DynamoDbEndpoint
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DonationsTableName
+        - DynamoDBCrudPolicy:
+            TableName: !Ref RequestsTableName
       Events:
         GetDonations:
           Type: HttpApi
