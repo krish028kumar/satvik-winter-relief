@@ -1,91 +1,325 @@
+
 # SATVIK – A Winter Relief Initiative
 
 > **Connecting Warmth. Spreading Hope.**
 
-Built for **AWS Winter Hacks 2026**.
+A technology-driven winter relief coordination platform built for **AWS Winter Hacks 2026**.
+
+## Project Information
+
+| Detail | Information |
+|---|---|
+| Project Name | SATVIK – A Winter Relief Initiative |
+| Developer | Krish Kumar |
+| Team Name | Binary Brains |
+| Participation | Solo Developer |
+| Event | AWS Winter Hacks 2026 |
+| Project Category | Social Impact / Winter Relief |
+| Development Tools | Dyad, Antigravity, ChatGPT |
+
+## Project Overview
+
+SATVIK is a winter relief coordination platform designed to connect donors, shelters, NGOs, volunteers, and administrators through a centralized donation and delivery management system.
+
+The platform focuses on improving the coordination and distribution of essential winter supplies such as blankets, jackets, sweaters, and thermal wear.
+
+SATVIK manages the complete donation journey, from listing available winter essentials to shelter requests, volunteer pickups, and delivery completion.
+
+**Core Workflow:**
+
+Donor → Donation Listing → Shelter Request → Volunteer Pickup → Delivery → Admin Monitoring
 
 ## Problem Statement
 
-During harsh Indian winters, generous donors often have spare blankets, jackets, sweaters, and thermal wear, while night shelters and NGOs urgently need them — yet there is no simple, unified coordination layer connecting donors, shelters, volunteers, and administrators with transparent delivery tracking.
+During harsh Indian winters, vulnerable individuals and families often struggle to access essential winter supplies.
+
+At the same time, donors may have unused blankets, jackets, sweaters, and other winter essentials that could help people in need. Night shelters and NGOs frequently require these supplies but may lack a simple and unified system to coordinate with donors and volunteers.
+
+The absence of a centralized coordination platform can make donation management, request handling, and delivery tracking difficult.
+
+SATVIK aims to address this gap by providing a unified platform that improves visibility, coordination, and transparency throughout the winter relief process.
 
 ## Proposed Solution
 
-**SATVIK** is a role-based winter relief platform that connects all four participants through a single API and real-time status pipeline:
+SATVIK provides four dedicated role-based interfaces.
+
+### 1. Donors
+- Submit donations of winter essentials.
+- Provide item category, quantity, city, contact details, and additional notes.
+- View and track donation status.
+
+### 2. Shelters / NGOs
+- Browse available winter donations.
+- Request available donations.
+- Submit custom requests based on requirements and urgency.
+- Prevent duplicate requests for the same available donation.
+
+### 3. Volunteers
+- Coordinate donation pickups.
+- Update delivery progress through different stages.
+- Track donation delivery status.
+
+### 4. Administrators
+- Monitor donation and shelter-request statistics.
+- View donation categories and platform activity.
+- Search and monitor donation records and requests.
+
+The donation lifecycle is:
 
 `Available → Requested → Picked Up → In Transit → Delivered`
 
-- **Donors** list winter essentials with quantity, city, contact details, and notes.
-- **Shelters / NGOs** browse available donations, request items (preventing duplicates), or submit custom requests by urgency.
-- **Volunteers** accept requested pickups and advance delivery status step by step with visual tracking.
-- **Admins** monitor live KPI totals, category breakdowns, and searchable activity across all donations and requests.
-
 ## Key Features
 
-- Responsive navy, amber, and cream glassmorphism UI with lazy-loaded Three.js 3D hero and snow particles (disabled on mobile, protected by an error boundary and WebGL fallback).
-- Single frontend data layer (`src/api.js`) backed by AWS SAM / API Gateway / Lambda / DynamoDB via `VITE_API_URL`, with automatic `localStorage` fallback if the API is unreachable.
-- Client error propagation (`400`, `404`, `409`) so validation and duplicate-request conflicts surface clearly in the UI.
-- Complete status lifecycle synchronization: updating a donation to `Picked Up`, `In Transit`, `Delivered`, or releasing it back to `Available` automatically syncs linked shelter requests.
-- End-to-end sample seed data across Indian cities (Bengaluru, Delhi, Hyderabad, Chennai, Mumbai, Shimla, Jaipur, Kolkata).
+- **Role-based dashboards:** Dedicated interfaces for donors, shelters, volunteers, and administrators.
+- **Donation management:** Create and manage winter-essential donation listings.
+- **Shelter requests:** Browse available donations and submit supply requests.
+- **Duplicate-request prevention:** Server-side conflict handling and client-side protection against repeated requests.
+- **Delivery tracking:** Track donations through a four-stage delivery workflow.
+- **Status synchronization:** Donation status updates automatically synchronize linked shelter requests.
+- **Dashboard statistics:** View donation totals, open requests, completed deliveries, and other platform statistics.
+- **API error handling:** Validation errors and duplicate-request conflicts are surfaced clearly in the frontend.
+- **Fallback support:** The frontend can use localStorage when the API is unavailable or returns a network/server error.
+- **Responsive interface:** Designed with a navy, amber, and cream visual theme.
+- **3D visual experience:** Lazy-loaded Three.js hero elements and snow particle effects, with mobile handling and WebGL fallback protection.
+
+## Application Workflow
+
+1. A donor lists available winter essentials.
+2. A shelter or NGO browses available donations and requests the required items.
+3. The system checks availability and prevents duplicate requests.
+4. A volunteer coordinates the pickup and updates the donation status.
+5. The donation progresses through Picked Up, In Transit, and Delivered.
+6. The linked shelter request is synchronized with the donation lifecycle.
+7. Administrators monitor donation activity and platform statistics.
+
+## Application Screenshots
+
+Add actual application screenshots in a `screenshots` folder.
+
+### Home Page
+
+![SATVIK Home Page](screenshots/home.png)
+
+### Donor Dashboard
+
+![Donor Dashboard](screenshots/donor.png)
+
+### Shelter Dashboard
+
+![Shelter Dashboard](screenshots/shelter.png)
+
+### Volunteer Dashboard
+
+![Volunteer Dashboard](screenshots/volunteer.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](screenshots/admin.png)
+
+## Project Demo
+
+**YouTube Demo:** [Watch SATVIK in Action](YOUR_YOUTUBE_VIDEO_URL)
 
 ## Technology Stack
 
-**Frontend**
-- React 19, Vite 8, TypeScript, Tailwind CSS, shadcn/ui, Radix UI
-- React Router v6, React Hook Form + Zod
-- Three.js / React Three Fiber / Drei (lazy-loaded with error boundary) & GSAP
+### Frontend
+- React 19
+- Vite 8
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Radix UI
+- React Router v6
+- React Hook Form
+- Zod
+- Three.js
+- React Three Fiber
+- Drei
+- GSAP
 
-**Backend**
-- AWS Lambda (Node.js 20.x, AWS SDK v3 `@aws-sdk/client-dynamodb` + `@aws-sdk/lib-dynamodb`)
-- Amazon API Gateway (HTTP API v2 with CORS)
-- Amazon DynamoDB (on-demand tables, partition key `id` String)
-- AWS SAM (`backend/template.yaml`)
+### Backend
+- Node.js 20.x
+- AWS Lambda
+- AWS SDK for JavaScript v3
+- `@aws-sdk/client-dynamodb`
+- `@aws-sdk/lib-dynamodb`
+
+### Database and Infrastructure
+- Amazon DynamoDB
+- Amazon API Gateway (HTTP API v2)
+- AWS Serverless Application Model (AWS SAM)
+- Docker
+- DynamoDB Local
+- AWS CLI
 
 ## System Architecture
 
+SATVIK follows a serverless backend architecture in which the frontend communicates with HTTP API endpoints, which invoke Lambda functions to process donation and shelter-request operations.
+
 ```text
-React + Vite Frontend (src/)
-        │
-        ▼  src/api.js (VITE_API_URL, localStorage fallback on network/5xx failure)
-API Gateway HTTP API  ── Local: sam local start-api on http://127.0.0.1:3001
-        │
-        ▼
-AWS Lambda: satvik-api (Node.js 20.x, AWS SDK v3 — backend/lambda/index.mjs)
-        │
-        ├──▶ DynamoDB: satvik-donations  (PK: id [String])
-        └──▶ DynamoDB: satvik-requests   (PK: id [String])
-             Local: DynamoDB Local Docker container on http://localhost:8000
+             USER INTERFACES
+                     |
+                     v
+          React + Vite Frontend
+                  (src/)
+                     |
+                     v
+               src/api.js
+                     |
+                     v
+          API Gateway HTTP API
+                     |
+                     v
+             AWS Lambda
+             Node.js 20.x
+                     |
+             AWS SDK for JS v3
+                     |
+              +------+------+
+              |             |
+              v             v
+       DynamoDB          DynamoDB
+       Donations         Requests
+       Table             Table
 ```
 
-## AWS Services & Status
+### Local Development Architecture
 
-| Service | Intended Role | Current Status |
-| --- | --- | --- |
-| **Amazon API Gateway (HTTP API)** | Public REST endpoint with CORS routing to Lambda | Defined in `backend/template.yaml` and `backend/deploy.ps1`; **tested locally** via `sam local start-api` (`:3001`) |
-| **AWS Lambda (Node.js 20.x)** | Single serverless handler for all 7 routes (`backend/lambda/index.mjs`) | Built & **tested locally** inside AWS Lambda Node.js 20 Docker runtime |
-| **Amazon DynamoDB** | Persistent NoSQL tables `satvik-donations` and `satvik-requests` | **Tested locally** via `amazon/dynamodb-local` Docker container (`:8000`) |
-| **AWS IAM** | Least-privilege execution role (`DynamoDBCrudPolicy` / scoped inline policy) | Defined in `backend/template.yaml` and `backend/deploy.ps1` |
+```text
+React Frontend
+     |
+     v
+http://127.0.0.1:3001
+     |
+     v
+AWS SAM Local API
+     |
+     v
+Lambda Docker Runtime
+     |
+     v
+DynamoDB Local
+     |
+     v
+Docker Container
+localhost:8000
+```
 
-> **Honest Cloud Deployment Status:** Real AWS cloud deployment is currently blocked because the newly created AWS account returns:
-> `SubscriptionRequiredException: The AWS Access Key Id needs a subscription for the service`
-> when calling DynamoDB, Lambda, and API Gateway in `ap-south-1`. No cloud resources are claimed as deployed. All verified backend tests in this repository ran against **AWS SAM Local + DynamoDB Local (Docker)**.
+The frontend uses `src/api.js` as a centralized API abstraction. The `VITE_API_URL` environment variable determines the backend endpoint.
+
+## AWS Services and Implementation
+
+SATVIK is designed around AWS serverless technologies.
+
+| AWS Service / Tool | Purpose | Implementation Status |
+|---|---|---|
+| AWS Lambda | Processes donation, request, status, and statistics operations | Built and tested locally using SAM |
+| Amazon API Gateway | Defines HTTP API routes and connects the frontend to Lambda | Configured in SAM template and tested locally |
+| Amazon DynamoDB | Stores donation and shelter-request records | Database operations tested using DynamoDB Local |
+| AWS IAM | Provides scoped database permissions | Least-privilege policy defined in SAM template |
+| AWS SAM CLI | Defines, validates, builds, and runs the serverless application | Used for local development and testing |
+| AWS SDK for JavaScript v3 | Performs DynamoDB operations from Lambda | Integrated into backend |
+
+### Backend Implementation
+
+The Lambda backend implements:
+
+- Donation creation and retrieval.
+- Shelter-request creation and retrieval.
+- Donation status updates.
+- Shelter-request status updates.
+- Duplicate-request protection.
+- Linked request synchronization.
+- Dashboard statistics.
+
+### Local Testing Environment
+
+The serverless backend was tested using:
+
+- AWS SAM CLI.
+- Docker.
+- AWS Lambda Node.js 20 runtime container.
+- DynamoDB Local.
+
+The project includes a SAM template defining the HTTP API, Lambda function, DynamoDB resources, and scoped IAM permissions for future cloud deployment.
+
+### Cloud Deployment Status
+
+**Important: Actual AWS cloud deployment has not yet been completed.**
+
+During development, the newly created AWS account returned the following account-level error when attempting to access AWS services in `ap-south-1`:
+
+`SubscriptionRequiredException: The AWS Access Key Id needs a subscription for the service`
+
+Therefore:
+
+- No live AWS Lambda deployment is claimed.
+- No live API Gateway endpoint is claimed.
+- No cloud-hosted DynamoDB tables are claimed.
+- Backend functionality was verified using AWS SAM Local and DynamoDB Local through Docker.
+
+The project is structured for future AWS deployment once the account-level restriction is resolved.
 
 ### Local vs. AWS Deployment Mode
 
-- **Local mode:** Pass `backend/env.local.json` to `sam local start-api`. It sets `DYNAMODB_ENDPOINT=http://host.docker.internal:8000` so the Lambda container reaches DynamoDB Local on the host.
-- **AWS deployment mode:** `DYNAMODB_ENDPOINT` defaults to `""` in `backend/template.yaml`, so Lambda automatically uses normal AWS DynamoDB endpoints and IAM role credentials.
+**Local Mode**
+
+- Uses `backend/env.local.json`.
+- Runs the API using `sam local start-api`.
+- Connects the Lambda container to DynamoDB Local through `host.docker.internal:8000`.
+
+**AWS Deployment Mode**
+
+- Uses the AWS endpoints configured by the AWS SDK.
+- Uses IAM execution-role permissions.
+- Uses the AWS SAM template and deployment script.
+- Requires an activated AWS account and successful cloud deployment.
 
 ## Backend API Documentation
 
 | Method | Route | Description |
-| --- | --- | --- |
-| `GET` | `/donations` | List all donations (newest first) |
-| `POST` | `/donations` | Create a donation (`donorName`, `donorCity`, `itemType`, `quantity > 0` required) |
-| `PATCH` | `/donations/{id}/status` | Update donation status (`Available` → `Requested` → `Picked Up` → `In Transit` → `Delivered`); returns `409` if requesting a non-available donation; syncs linked requests |
-| `GET` | `/requests` | List all shelter requests (newest first) |
-| `POST` | `/requests` | Create a shelter request (`shelterName`, `shelterCity`, `itemType`, `quantity > 0` required) |
-| `PATCH` | `/requests/{id}/status` | Update request status (`Pending`, `Approved`, `Fulfilled`, `Cancelled`) |
-| `GET` | `/stats` | Compute live KPI totals across donations and requests |
-| `OPTIONS` | `/{proxy+}` | CORS preflight handler |
+|---|---|---|
+| GET | `/donations` | List all donations (newest first) |
+| POST | `/donations` | Create a donation |
+| PATCH | `/donations/{id}/status` | Update donation status |
+| GET | `/requests` | List all shelter requests |
+| POST | `/requests` | Create a shelter request |
+| PATCH | `/requests/{id}/status` | Update shelter-request status |
+| GET | `/stats` | Compute dashboard statistics |
+| OPTIONS | `/{proxy+}` | Handle CORS preflight requests |
+
+### API Validation
+
+**Donation creation (`POST /donations`)**
+
+Required fields:
+- `donorName`
+- `donorCity`
+- `itemType`
+- `quantity` greater than zero
+
+**Shelter request creation (`POST /requests`)**
+
+Required fields:
+- `shelterName`
+- `shelterCity`
+- `itemType`
+- `quantity` greater than zero
+
+**Donation status updates**
+
+Supported lifecycle:
+
+`Available → Requested → Picked Up → In Transit → Delivered`
+
+The API returns a `409 Conflict` when a request attempts to reserve a donation that is no longer available.
+
+**Shelter request statuses**
+
+- Pending
+- Approved
+- Fulfilled
+- Cancelled
 
 ## Project Folder Structure
 
@@ -93,35 +327,45 @@ AWS Lambda: satvik-api (Node.js 20.x, AWS SDK v3 — backend/lambda/index.mjs)
 satvik-winter-relief/
 ├── backend/
 │   ├── lambda/
-│   │   ├── index.mjs          # Single Node.js 20 AWS SDK v3 handler
+│   │   ├── index.mjs
 │   │   ├── package.json
 │   │   └── package-lock.json
-│   ├── template.yaml          # AWS SAM template (HTTP API, Lambda, least-privilege IAM)
-│   ├── env.local.json         # Local env overrides pointing Lambda at DynamoDB Local
-│   ├── seed-local.ps1         # Idempotent seed script (8 donations, 4 requests)
-│   └── deploy.ps1             # Idempotent AWS CLI deploy script (for activated accounts)
+│   ├── template.yaml
+│   ├── env.local.json
+│   ├── seed-local.ps1
+│   └── deploy.ps1
 ├── src/
-│   ├── api.js                 # Single API abstraction with localStorage fallback
-│   ├── App.tsx                # Routes (/, /donor, /shelter, /volunteer, /tracking, /admin, /donation/:id, /login, /get-started)
-│   ├── components/            # Navbar, Footer, DashboardLayout, GlassCard, CanvasErrorBoundary, UI primitives
-│   ├── pages/                 # Home, Donor, Shelter, Volunteer, Admin, DonationDetails, Login, GetStarted, NotFound
-│   ├── three/                 # Lazy-loaded HeroCanvas, SnowParticles, WarmthObject, DonationCards3D
-│   └── lib/                   # GSAP animation helpers and utilities
-├── .env.example               # Example environment configuration (safe to commit)
-├── .gitignore                 # Ignores .env, credentials, node_modules, dist, .aws-sam
-└── package.json
+│   ├── api.js
+│   ├── App.tsx
+│   ├── components/
+│   ├── pages/
+│   ├── three/
+│   └── lib/
+├── screenshots/
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
 ```
 
 ## Prerequisites
 
-- **Node.js 20+** and `npm` / `pnpm`
-- **Docker Desktop** (running)
-- **AWS CLI**
-- **AWS SAM CLI** (tested with v1.175.0)
+- Node.js 20 or later
+- npm or pnpm
+- Docker Desktop
+- AWS CLI
+- AWS SAM CLI
 
 ## Complete Local Setup Instructions
 
-### 1. Start DynamoDB Local (Docker)
+### 1. Clone the Repository
+
+```powershell
+git clone https://github.com/krish028kumar/satvik-winter-relief.git
+cd satvik-winter-relief
+```
+
+### 2. Start DynamoDB Local
 
 If the `satvik-dynamodb` container already exists:
 
@@ -129,69 +373,146 @@ If the `satvik-dynamodb` container already exists:
 docker start satvik-dynamodb
 ```
 
-First-time setup:
+For first-time setup:
 
 ```powershell
 docker run -d --name satvik-dynamodb -p 8000:8000 amazon/dynamodb-local -jar DynamoDBLocal.jar -sharedDb
 ```
 
-### 2. Create DynamoDB Local tables (first time only)
+### 3. Create DynamoDB Local Tables
+
+Run these commands for first-time setup:
 
 ```powershell
 aws dynamodb create-table --table-name satvik-donations --attribute-definitions AttributeName=id,AttributeType=S --key-schema AttributeName=id,KeyType=HASH --billing-mode PAY_PER_REQUEST --endpoint-url http://localhost:8000 --region ap-south-1
+
 aws dynamodb create-table --table-name satvik-requests --attribute-definitions AttributeName=id,AttributeType=S --key-schema AttributeName=id,KeyType=HASH --billing-mode PAY_PER_REQUEST --endpoint-url http://localhost:8000 --region ap-south-1
 ```
 
-### 3. Seed sample Indian-city data (idempotent)
+### 4. Seed Sample Data
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File backend\seed-local.ps1
 ```
 
-### 4. Build & start the SAM local API (port 3001)
+The seed script initializes sample donation and shelter-request records across Indian cities.
+
+### 5. Build and Start the SAM Local API
 
 ```powershell
 sam build --template-file backend\template.yaml --build-dir backend\.aws-sam\build
+
 sam local start-api --template backend\.aws-sam\build\template.yaml --env-vars backend\env.local.json --host 127.0.0.1 --port 3001 --warm-containers EAGER
 ```
 
-### 5. Configure environment variables
+The local API will be available at:
 
-Copy `.env.example` to `.env` (`.env` is git-ignored):
+`http://127.0.0.1:3001`
+
+### 6. Configure Environment Variables
+
+Copy `.env.example` to `.env` and configure:
 
 ```env
 VITE_API_URL=http://127.0.0.1:3001
 ```
 
-### 6. Start the frontend
+### 7. Start the Frontend
+
+Open another terminal:
 
 ```powershell
-npm run dev    # http://localhost:8080
-npm run build  # production bundle in dist/
+npm install
+npm run dev
 ```
 
-## Testing Instructions
+The frontend will be available at:
 
-- **API smoke test:** Hit `http://127.0.0.1:3001/donations`, `/requests`, and `/stats` with `curl` or PowerShell `Invoke-RestMethod`.
-- **Verify DynamoDB Local records:**
-  ```powershell
-  aws dynamodb scan --table-name satvik-donations --endpoint-url http://localhost:8000 --region ap-south-1 --select COUNT
-  aws dynamodb scan --table-name satvik-requests --endpoint-url http://localhost:8000 --region ap-south-1 --select COUNT
-  ```
-- **End-to-end UI flow:**
-  1. `/donor` → List a new donation.
-  2. `/shelter` → Request that available donation (status becomes `Requested`, linked request is created).
-  3. `/volunteer` or `/tracking` → Advance status `Requested` → `Picked Up` → `In Transit` → `Delivered`.
-  4. `/admin` → Confirm updated KPIs, category chart, and activity table.
-- **Fallback mode:** Stop the SAM API and reload — `src/api.js` automatically falls back to `localStorage` on network/5xx failure.
+`http://localhost:8080`
+
+To generate a production build:
+
+```powershell
+npm run build
+```
+
+## Testing and Verification
+
+The backend and frontend were tested through local development workflows.
+
+### API Testing
+
+The following were verified:
+
+- CORS preflight requests.
+- Donation retrieval.
+- Shelter-request retrieval.
+- Donation creation.
+- Shelter-request creation.
+- Donation status updates.
+- Linked request synchronization.
+- Dashboard statistics.
+- Input validation.
+- Missing-record handling.
+- Duplicate-request conflict handling.
+
+### Database Persistence
+
+Direct DynamoDB Local queries were used to verify that donation and shelter-request records were persisted.
+
+### End-to-End Workflow
+
+1. Open `/donor` and create a donation.
+2. Open `/shelter` and request the available donation.
+3. Open `/volunteer` or `/tracking` and advance its status.
+4. Verify the status progression from Requested to Picked Up, In Transit, and Delivered.
+5. Open `/admin` and verify updated dashboard statistics and activity.
+
+### Fallback Testing
+
+When the local API is unavailable, the frontend can fall back to localStorage for supported operations.
+
+### Build and Code Validation
+
+The following checks were performed successfully during development:
+
+- `sam validate`
+- `sam build`
+- `node --check backend/lambda/index.mjs`
+- `npx tsc --noEmit`
+- `npx eslint`
+- `npm run build`
 
 ## Known Limitations
 
-- Cloud deployment to AWS (`ap-south-1`) is blocked by the account-level `SubscriptionRequiredException` noted above.
-- Login / role selection is a lightweight demo switcher without Cognito authentication.
-- Live GPS map tracking is out of scope for the hackathon prototype; delivery tracking uses the 4-stage status timeline.
+- Actual AWS cloud deployment is pending resolution of the account-level `SubscriptionRequiredException`.
+- Login and role selection currently use a lightweight demo switcher without Amazon Cognito authentication.
+- Live GPS tracking is outside the scope of the current prototype. Delivery progress is represented through a four-stage status timeline.
+- The current local backend uses DynamoDB Local rather than cloud-hosted DynamoDB.
+
+## Future Enhancements
+
+- Deploy the serverless backend to actual AWS cloud infrastructure.
+- Integrate Amazon Cognito for secure authentication and role-based access.
+- Add live delivery location tracking.
+- Introduce notification support for donation and request updates.
+- Improve analytics for donation distribution and shelter requirements.
+- Expand NGO and shelter participation across more Indian cities.
 
 ## AI Development Tools Used
 
-- **Dyad** — Initial React + Vite + Tailwind UI scaffolding.
-- **Antigravity (Google DeepMind)** — Bug fixing, 3D stability hardening, AWS SAM + Lambda + DynamoDB Local integration, testing, and documentation.
+- **Dyad** — Initial React, Vite, and Tailwind CSS project scaffolding.
+- **Antigravity** — AI-assisted development, debugging, integration, testing, and documentation.
+- **ChatGPT** — Technical guidance, debugging assistance, architecture discussions, and development support.
+
+AI tools were used as development assistants. Project integration, testing, and implementation decisions were reviewed by the developer.
+
+## Repository
+
+**GitHub:** https://github.com/krish028kumar/satvik-winter-relief
+
+---
+
+> **SATVIK – Connecting Warmth. Spreading Hope.**
+>
+> Making winter relief coordination more organized, transparent, and accessible through technology.
